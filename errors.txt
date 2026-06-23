@@ -1,0 +1,34 @@
+From homepage I can connect to about page
+From homepage I can connect to Services page and in Services page the header and footer is brokedn its in line by line
+example:
+Brand Yosanai
+Home
+About
+Services
+Contact
+Start a Project
+
+footer
+Brand Yosanai
+The Thinking Behind Your Business
+
+About Services Contact
+
+From homepage I can connect to Contact page and in Contact page the header and footer is brokedn its in line by line
+example:
+header
+Brand Yosanai
+Home
+About
+Services
+Contact
+Start a Project
+footer
+Brand Yosanai
+The Thinking Behind Your Business
+
+About Services Contact
+
+From about page I am not able to move to Services homepage connect start a project button nothing 
+From Services page I can access to other pages
+From Contact page I can access to other pages

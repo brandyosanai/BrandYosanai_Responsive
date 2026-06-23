@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Yosanai | The Thinking Behind Your Business</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:wght@300;400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#bfc9c3",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#97d3bd",
+                        "on-tertiary-fixed-variant": "#274d44",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#c2ebde",
+                        "surface-container": "#f0eded",
+                        "on-surface-variant": "#404945",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-secondary-container": "#745c00",
+                        "surface-dim": "#dcd9d9",
+                        "on-background": "#1b1b1c",
+                        "tertiary-fixed-dim": "#a6cfc3",
+                        "secondary-container": "#fed65b",
+                        "surface-variant": "#e5e2e1",
+                        "on-primary-fixed-variant": "#115040",
+                        "surface-container-low": "#f6f3f2",
+                        "on-surface": "#1b1b1c",
+                        "surface": "#fcf9f8",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffe088",
+                        "on-secondary-fixed-variant": "#574500",
+                        "primary-fixed": "#b2efd8",
+                        "surface-container-high": "#eae7e7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#00201a",
+                        "outline": "#707974",
+                        "tertiary-container": "#1e443b",
+                        "on-error": "#ffffff",
+                        "secondary": "#735c00",
+                        "on-primary-container": "#7ab5a0",
+                        "on-primary-fixed": "#002118",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#89b1a5",
+                        "error": "#ba1a1a",
+                        "background": "#fcf9f8",
+                        "surface-container-highest": "#e5e2e1",
+                        "primary-fixed-dim": "#97d3bd",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#002f23",
+                        "surface-tint": "#2e6857",
+                        "surface-bright": "#fcf9f8",
+                        "inverse-on-surface": "#f3f0ef",
+                        "tertiary": "#032e26",
+                        "on-secondary-fixed": "#241a00",
+                        "inverse-surface": "#303030",
+                        "primary-container": "#014737"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-xl": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "headline-xl": ["60px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        #custom-cursor {
+            width: 20px;
+            height: 20px;
+            background: rgba(212, 175, 55, 0.3);
+            border: 1px solid #D4AF37;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease-out, background 0.3s ease;
+        }
+        .cursor-hover {
+            transform: scale(3.5);
+            background: rgba(212, 175, 55, 0.1);
+        }
+        .premium-card-shadow {
+            box-shadow: 0px 10px 30px rgba(1, 44, 36, 0.05);
+        }
+        .faq-accordion[open] summary .material-symbols-outlined {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    
+    <!-- BRAND FAVICON LAYOUT -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+    
+    <title>Yosanai | The Thinking Behind Your Business</title>
+    <!-- ... rest of your links and fonts ... -->
+</head>
+
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+    <div id="navbar"></div>
+    <!-- Custom Cursor -->
+    <div class="hidden md:block" id="custom-cursor"></div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden" style="background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuAkzM6VyMQ2-qrSBdCknNZiypcB4tYDEErYT3zD9tAxyNG5CJ_KBNdfK6mBiR2PjDKyojak9BOkmr8NTswjPI-4t61maf2Hgcq_g9phL6ruL9BWOLrTzXOZnnEwJl_3C-Oy7AuSVh2Nz5hntPbbnh44Sfe81Ev0YEJLq-cZNaQyEd1QJZt4gqN4_ahsGOeJLOo5rvqj6mNcl7IgWppRNpAN9jH-JOxDTHQtYI9dNPEg5DZ5-RuhFNONO067U23i13jg9WboUTPy1A8'); background-size: cover; background-position: center;">
+        <div class="absolute inset-0 z-0 opacity-40"></div>
+        <div class="relative z-10 text-center max-w-4xl px-margin-mobile flex flex-col items-center">
+            <div class="mb-12 hero-logo-trigger">
+                <img class="w-48 md:w-64 h-auto mx-auto transform transition-transform duration-700 hover:scale-105" data-alt="A minimalist and elegant brand logo for Yosanai" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6YHQkqkz7jqqEd_lndmru-JZFemgtBLXJ6laelIQ-k7CEVSTBadWjWbyKfwOB_gLtuvrTh5lOaDV4UXJRC2aeR3enmsl9BoeSRWet3L_0-TEUWxxNpf7KUoLrKWrirLPolUp6RaaUhfdAjvQR7WLKWCIcXlXW9rGF2zymQhqTmUKL1DrqM0mRJRAfbaenssefyJ1faxOR-9k80rkHGVUL92rQYPM7RaFBBi2u-FBam0RA4DczkBV5nyy_UGpxi-AzGIj0349kPQA" />
+            </div>
+            <h1 class="font-headline-xl text-[36px] md:text-headline-xl text-primary mb-6 leading-tight hero-text-reveal">
+                The Thinking Behind <br />
+                <span class="text-secondary italic">Your Business</span>
+            </h1>
+            <div class="h-12 overflow-hidden mb-12 hero-text-reveal">
+                <div class="flex flex-col items-center transition-transform duration-700" id="keyword-rotator">
+                    <span class="font-body-lg text-body-lg text-on-surface-variant py-2">Branding &amp; Strategy</span>
+                    <span class="font-body-lg text-body-lg text-on-surface-variant py-2">Technology Solutions</span>
+                    <span class="font-body-lg text-body-lg text-on-surface-variant py-2">HR &amp; Talent Support</span>
+                    <span class="font-body-lg text-body-lg text-on-surface-variant py-2">Business Growth Support</span>
+                </div>
+            </div>
+            <div class="flex gap-4 hero-btn-trigger">
+                <button class="bg-primary text-on-primary px-10 py-4 rounded-[20px] font-label-sm text-label-sm shadow-xl hover:translate-y-[-2px] transition-all">Explore Expertise</button>
+                <button class="border-[1.5px] border-secondary text-secondary px-10 py-4 rounded-[20px] font-label-sm text-label-sm hover:bg-secondary/5 transition-all">Our Legacy</button>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+            <span class="font-label-sm text-[10px] uppercase tracking-widest text-primary">Scroll</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-primary to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Features / Value Propositions Section -->
+    <section class="py-24 md:py-32 bg-white">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="p-8 rounded-xl bg-surface-container-low border border-outline-variant/20 hover:border-secondary transition-colors section-reveal">
+                    <span class="material-symbols-outlined text-4xl text-secondary mb-6 block">diamond</span>
+                    <h3 class="font-headline-md text-[24px] text-primary mb-4">Strategic Depth</h3>
+                    <p class="font-body-md text-on-surface-variant">Intellectual rigor in every decision, ensuring long-term viability.</p>
+                </div>
+                <div class="p-8 rounded-xl bg-surface-container-low border border-outline-variant/20 hover:border-secondary transition-colors section-reveal">
+                    <span class="material-symbols-outlined text-4xl text-secondary mb-6 block">architecture</span>
+                    <h3 class="font-headline-md text-[24px] text-primary mb-4">Architectural Precision</h3>
+                    <p class="font-body-md text-on-surface-variant">Systems and structures built to last and scale with your ambition.</p>
+                </div>
+                <div class="p-8 rounded-xl bg-surface-container-low border border-outline-variant/20 hover:border-secondary transition-colors section-reveal">
+                    <span class="material-symbols-outlined text-4xl text-secondary mb-6 block">auto_awesome</span>
+                    <h3 class="font-headline-md text-[24px] text-primary mb-4">Luminous Heritage</h3>
+                    <p class="font-body-md text-on-surface-variant">Honoring the tradition of excellence through modern innovation.</p>
+                </div>
+                <div class="p-8 rounded-xl bg-surface-container-low border border-outline-variant/20 hover:border-secondary transition-colors section-reveal">
+                    <span class="material-symbols-outlined text-4xl text-secondary mb-6 block">settings_suggest</span>
+                    <h3 class="font-headline-md text-[24px] text-primary mb-4">Operational Excellence</h3>
+                    <p class="font-body-md text-on-surface-variant">Seamless execution at every touchpoint, from concept to delivery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Preview Section -->
+    <section class="py-24 md:py-32 px-margin-mobile md:px-margin-desktop bg-surface-container-low">
+        <div class="max-w-container-max mx-auto">
+            <div class="mb-20 text-center max-w-2xl mx-auto">
+                <span class="font-label-sm text-label-sm text-secondary uppercase tracking-[0.2em] mb-4 block">Capabilities</span>
+                <h2 class="font-headline-lg text-headline-lg text-primary">Premium Solutions for Precision Scaling</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter" id="services-grid">
+                <div class="service-card group bg-white p-10 rounded-[20px] premium-card-shadow border border-secondary/10 hover:border-secondary transition-all duration-500 section-reveal">
+                    <span class="material-symbols-outlined text-4xl text-secondary mb-6 block" data-icon="brush">brush</span>
+                    <h3 class="font-headline-md text-[24px] text-primary mb-4">Branding</h3>
+                    <p class="font-body-md text-on-surface-variant">Deep strategic positioning and visual identity systems that resonate with elite audiences.</p>
+                </div>
+                <div class="service-card group bg-white p-10 rounded-[20px] premium-card-shadow border border-secondary/10 hover:border-secondary transition-all duration-500 section-reveal">
+                    <span class="material-symbols-outlined text-4xl text-secondary mb-6 block" data-icon="code">code</span>
+                    <h3 class="font-headline-md text-[24px] text-primary mb-4">Tech</h3>
+                    <p class="font-body-md text-on-surface-variant">Scalable architecture and robust engineering solutions tailored for high-performance growth.</p>
+                </div>
+                <div class="service-card group bg-white p-10 rounded-[20px] premium-card-shadow border border-secondary/10 hover:border-secondary transition-all duration-500 section-reveal">
+                    <span class="material-symbols-outlined text-4xl text-secondary mb-6 block" data-icon="groups">groups</span>
+                    <h3 class="font-headline-md text-[24px] text-primary mb-4">HR Support</h3>
+                    <p class="font-body-md text-on-surface-variant">Strategic talent acquisition and organizational structures designed for elite performance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section class="py-24 md:py-32 bg-surface-container-low">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+            <div class="mb-20 text-center max-w-2xl mx-auto">
+                <span class="font-label-sm text-label-sm text-secondary uppercase tracking-[0.2em] mb-4 block">Process</span>
+                <h2 class="font-headline-lg text-headline-lg text-primary">Methodical Transformation</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16 relative">
+                <div class="hidden md:block absolute top-12 left-[15%] right-[15%] h-[1px] bg-secondary/20 z-0"></div>
+                <div class="relative z-10 flex flex-col items-center text-center section-reveal">
+                    <div class="w-24 h-24 rounded-full bg-white border-2 border-secondary flex items-center justify-center font-headline-md text-secondary mb-8 shadow-xl">01</div>
+                    <h3 class="font-headline-md text-[28px] text-primary mb-4">Discovery</h3>
+                    <p class="font-body-md text-on-surface-variant">We dive deep into your unique vision and market context to uncover latent potential.</p>
+                </div>
+                <div class="relative z-10 flex flex-col items-center text-center section-reveal">
+                    <div class="w-24 h-24 rounded-full bg-white border-2 border-secondary flex items-center justify-center font-headline-md text-secondary mb-8 shadow-xl">02</div>
+                    <h3 class="font-headline-md text-[28px] text-primary mb-4">Strategy</h3>
+                    <p class="font-body-md text-on-surface-variant">We architect a bespoke growth roadmap, combining creative vision with technical feasibility.</p>
+                </div>
+                <div class="relative z-10 flex flex-col items-center text-center section-reveal">
+                    <div class="w-24 h-24 rounded-full bg-white border-2 border-secondary flex items-center justify-center font-headline-md text-secondary mb-8 shadow-xl">03</div>
+                    <h3 class="font-headline-md text-[28px] text-primary mb-4">Execution</h3>
+                    <p class="font-body-md text-on-surface-variant">We manifest your heritage with precision, managing every pixel and process to perfection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us & Counters -->
+    <section class="py-32 bg-primary text-on-primary overflow-hidden relative">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
+            <div class="flex flex-col lg:flex-row gap-20 items-start">
+                <div class="lg:w-1/2">
+                    <h2 class="font-headline-lg text-[28px] md:text-headline-lg mb-10 leading-tight">Beyond Services, <br /><span class="text-secondary-fixed">We Offer Stewardship</span></h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-12">
+                        <div class="why-item">
+                            <h4 class="font-headline-md text-[24px] mb-4 text-secondary-fixed">Strategic Thinking</h4>
+                            <p class="text-on-primary/70 font-body-md">We analyze the DNA of your business before writing a single line of code or designing a pixel.</p>
+                        </div>
+                        <div class="why-item">
+                            <h4 class="font-headline-md text-[24px] mb-4 text-secondary-fixed">End-to-End Support</h4>
+                            <p class="text-on-primary/70 font-body-md">A seamless journey from initial conceptualization to global scale operations.</p>
+                        </div>
+                        <div class="why-item">
+                            <h4 class="font-headline-md text-[24px] mb-4 text-secondary-fixed">Tech Driven</h4>
+                            <p class="text-on-primary/70 font-body-md">Leveraging cutting-edge stacks that ensure performance, security, and future-readiness.</p>
+                        </div>
+                        <div class="why-item">
+                            <h4 class="font-headline-md text-[24px] mb-4 text-secondary-fixed">Customer First</h4>
+                            <p class="text-on-primary/70 font-body-md">Every decision is measured against the ultimate value delivered to your end user.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 flex flex-col gap-12 justify-center h-full">
+                    <div class="bg-tertiary-container p-12 rounded-[20px] flex flex-col items-center text-center">
+                        <div class="mb-8">
+                            <span class="text-[80px] font-headline-xl text-secondary-fixed leading-none counter" data-target="50">50</span>
+                            <span class="text-4xl text-secondary-fixed">+</span>
+                            <p class="font-label-sm text-label-sm uppercase tracking-widest mt-2">Projects Completed</p>
+                        </div>
+                        <div class="mb-8">
+                            <span class="text-[80px] font-headline-xl text-secondary-fixed leading-none counter" data-target="20">20</span>
+                            <span class="text-4xl text-secondary-fixed">+</span>
+                            <p class="font-label-sm text-label-sm uppercase tracking-widest mt-2">Elite Clients</p>
+                        </div>
+                        <div>
+                            <span class="text-[80px] font-headline-xl text-secondary-fixed leading-none counter" data-target="100">100</span>
+                            <span class="text-4xl text-secondary-fixed">%</span>
+                            <p class="font-label-sm text-label-sm uppercase tracking-widest mt-2">Commitment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-24 md:py-32 bg-white overflow-hidden">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div class="section-reveal">
+                    <span class="material-symbols-outlined text-6xl text-secondary/30 mb-8">format_quote</span>
+                    <h2 class="font-headline-xl text-headline-xl text-primary leading-tight">Elite Perspectives</h2>
+                </div>
+                <div class="space-y-12">
+                    <div class="section-reveal border-l-4 border-secondary pl-8 py-4">
+                        <p class="font-headline-md text-[18px] md:text-[28px] italic text-primary mb-6">"Brand Yosanai transformed our operational chaos into architectural precision. Their strategic depth is unparalleled."</p>
+                        <cite class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">— CEO, Global Tech</cite>
+                    </div>
+                    <div class="section-reveal border-l-4 border-secondary pl-8 py-4">
+                        <p class="font-headline-md text-[18px] md:text-[28px] italic text-primary mb-6">"Finally, a consultancy that understands the intersection of heritage and modern innovation. They are stewards of our vision."</p>
+                        <cite class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">— Creative Director, Artisan Luxury</cite>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24 md:py-32 bg-surface">
+        <div class="max-w-3xl mx-auto px-margin-mobile">
+            <div class="mb-16 text-center">
+                <span class="font-label-sm text-label-sm text-secondary uppercase tracking-[0.2em] mb-4 block">Inquiries</span>
+                <h2 class="font-headline-lg text-headline-lg text-primary">Frequently Asked</h2>
+            </div>
+            <div class="space-y-6">
+                <details class="faq-accordion group bg-white rounded-xl border border-outline-variant/30 overflow-hidden section-reveal">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none font-headline-md text-[20px] text-primary select-none">
+                        What defines the 'Yosanai' methodology?
+                        <span class="material-symbols-outlined transition-transform duration-300">expand_more</span>
+                    </summary>
+                    <div class="px-6 pb-6 font-body-md text-on-surface-variant">
+                        Our methodology is rooted in intellectual depth and operational precision. We believe in understanding the fundamental DNA of a business before implementing any technical or creative solutions.
+                    </div>
+                </details>
+                <details class="faq-accordion group bg-white rounded-xl border border-outline-variant/30 overflow-hidden section-reveal">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none font-headline-md text-[20px] text-primary select-none">
+                        How do you handle global scaling?
+                        <span class="material-symbols-outlined transition-transform duration-300">expand_more</span>
+                    </summary>
+                    <div class="px-6 pb-6 font-body-md text-on-surface-variant">
+                        Scaling with Yosanai involves building modular systems that can adapt to cultural and operational nuances without losing brand integrity. We leverage robust tech stacks and strategic HR support to ensure a smooth expansion.
+                    </div>
+                </details>
+                <details class="faq-accordion group bg-white rounded-xl border border-outline-variant/30 overflow-hidden section-reveal">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none font-headline-md text-[20px] text-primary select-none">
+                        Is there a selective engagement process?
+                        <span class="material-symbols-outlined transition-transform duration-300">expand_more</span>
+                    </summary>
+                    <div class="px-6 pb-6 font-body-md text-on-surface-variant">
+                        Yes. To maintain our high standards of stewardship and precision, we only partner with a limited number of clients who share our commitment to excellence and long-term vision.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="py-32 px-margin-mobile bg-primary-container text-on-primary overflow-hidden relative">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10 section-reveal">
+            <h2 class="font-headline-xl text-[32px] md:text-headline-xl text-secondary-fixed mb-10 leading-tight">Start Your Transformation</h2>
+            <p class="font-body-lg text-body-lg text-on-primary-fixed-variant mb-12 max-w-2xl mx-auto">
+                Join a selective circle of visionaries who choose intellectual depth over generic solutions. Let’s build your legacy together.
+            </p>
+            <button class="bg-secondary-fixed text-primary px-12 py-5 rounded-full font-headline-md text-[20px] hover:shadow-[0_0_40px_rgba(212,175,55,0.4)] hover:scale-105 active:scale-95 transition-all duration-300 shadow-2xl">
+                Start a Project
+            </button>
+        </div>
+    </section>
+
+    
+
+    <!-- The old hardcoded footer block was removed from here -->
+
+    <script>
+        // Custom Cursor Logic
+        const cursor = document.getElementById('custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        document.querySelectorAll('a, button, .service-card, details').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('cursor-hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-hover'));
+        });
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Animations
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            tl.to('.hero-logo-trigger', { opacity: 1, duration: 1.2, ease: "power4.out" })
+                .to('.hero-text-reveal', { opacity: 1, y: -20, duration: 1, stagger: 0.2, ease: "power3.out" }, "-=0.6")
+                .to('.hero-btn-trigger', { opacity: 1, duration: 1, ease: "power3.out" }, "-=0.5");
+
+            // Text Rotator Logic — uses actual item height for any screen size
+            let current = 0;
+            const rotator = document.getElementById('keyword-rotator');
+            if (rotator) {
+                const items = rotator.children.length;
+                const getItemHeight = () => rotator.children[0] ? rotator.children[0].offsetHeight : 40;
+
+                setInterval(() => {
+                    current = (current + 1) % items;
+                    rotator.style.transform = `translateY(-${current * getItemHeight()}px)`;
+                }, 3000);
+            }
+        });
+
+        // Reveal Animations for sections
+        gsap.utils.toArray('.section-reveal').forEach(el => {
+            gsap.to(el, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top 90%',
+                },
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: "power2.out"
+            });
+        });
+
+        // Services Stagger
+        gsap.from('.service-card', {
+            scrollTrigger: {
+                trigger: '#services-grid',
+                start: 'top 80%',
+            },
+            y: 50,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.1,
+            ease: "power2.out"
+        });
+
+        // Why Us Items
+        gsap.from('.why-item', {
+            scrollTrigger: {
+                trigger: '.why-item',
+                start: 'top 85%',
+            },
+            x: -30,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power3.out"
+        });
+
+        // Counter Logic
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+
+            ScrollTrigger.create({
+                trigger: counter,
+                start: "top 90%",
+                onEnter: () => {
+                    let count = 0;
+                    const updateCount = () => {
+                        const increment = target / 100;
+                        if (count < target) {
+                            count += increment;
+                            counter.innerText = Math.ceil(count);
+                            setTimeout(updateCount, 20);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    }
+                    updateCount();
+                }
+            });
+        });
+    </script>
+
+    <!-- This single target placeholder receives the dynamic script content cleanly -->
+    <div id="footer"></div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>About | Yosanai - Luminous Heritage</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#bfc9c3",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#97d3bd",
+                        "on-tertiary-fixed-variant": "#274d44",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#c2ebde",
+                        "surface-container": "#f0eded",
+                        "on-surface-variant": "#404945",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-secondary-container": "#745c00",
+                        "surface-dim": "#dcd9d9",
+                        "on-background": "#1b1b1c",
+                        "tertiary-fixed-dim": "#a6cfc3",
+                        "secondary-container": "#fed65b",
+                        "surface-variant": "#e5e2e1",
+                        "on-primary-fixed-variant": "#115040",
+                        "surface-container-low": "#f6f3f2",
+                        "on-surface": "#1b1b1c",
+                        "surface": "#fcf9f8",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffe088",
+                        "on-secondary-fixed-variant": "#574500",
+                        "primary-fixed": "#b2efd8",
+                        "surface-container-high": "#eae7e7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#00201a",
+                        "outline": "#707974",
+                        "tertiary-container": "#1e443b",
+                        "on-error": "#ffffff",
+                        "secondary": "#735c00",
+                        "on-primary-container": "#7ab5a0",
+                        "on-primary-fixed": "#002118",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#89b1a5",
+                        "error": "#ba1a1a",
+                        "background": "#fcf9f8",
+                        "surface-container-highest": "#e5e2e1",
+                        "primary-fixed-dim": "#97d3bd",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#002f23",
+                        "surface-tint": "#2e6857",
+                        "surface-bright": "#fcf9f8",
+                        "inverse-on-surface": "#f3f0ef",
+                        "tertiary": "#032e26",
+                        "on-secondary-fixed": "#241a00",
+                        "inverse-surface": "#303030",
+                        "primary-container": "#014737"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "luxury": "20px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-xl": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "headline-xl": ["60px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        .luxury-shadow {
+            box-shadow: 0px 10px 30px rgba(1, 44, 36, 0.05);
+        }
+
+        .glass-nav {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .team-card img {
+            filter: grayscale(100%);
+            transition: filter 0.5s ease;
+        }
+
+        .team-card:hover img {
+            filter: grayscale(0%);
+        }
+    </style>
+</head>
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    
+    <!-- BRAND FAVICON LAYOUT -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+    
+    <title>Yosanai | The Thinking Behind Your Business</title>
+    <!-- ... rest of your links and fonts ... -->
+</head>
+
+
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+    <div id="navbar"></div>
+    <!-- Top Navigation Bar -->
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full opacity-5 pointer-events-none"></div>
+        <div class="relative z-10">
+            <span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary mb-4 block reveal-item">Our Legacy &amp; Future</span>
+            <h1 class="font-headline-xl text-[36px] md:text-headline-xl text-primary mb-8 reveal-item">About Brand Yosanai</h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto reveal-item">
+                We craft intellectual depth and architectural precision for visionaries. Our methodology blends
+                corporate stability with the fluidity of modern minimalism.
+            </p>
+        </div>
+    </header>
+
+    <!-- Who We Are / Mission / Vision / Values (Bento Grid) -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-20">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+            <!-- Who We Are -->
+            <div class="md:col-span-8 bg-surface-container-lowest p-12 rounded-luxury luxury-shadow reveal-item border border-outline-variant/30 relative overflow-hidden group">
+                <div class="relative z-10">
+                    <h2 class="font-headline-lg text-headline-lg text-primary mb-6">Who We Are</h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        Yosanai is a boutique consultancy specializing in the intersection of aesthetics and operational
+                        excellence. Founded on the principle of "Luminous Heritage," we believe that the strongest
+                        brands are built on a bedrock of tradition yet illuminated by the spark of future-forward
+                        innovation.
+                    </p>
+                </div>
+                <div class="absolute bottom-[-10%] right-[-10%] opacity-10 group-hover:opacity-20 transition-opacity">
+                    <span class="material-symbols-outlined text-[200px]" style="font-variation-settings: 'FILL' 1;">architecture</span>
+                </div>
+            </div>
+            <!-- Mission -->
+            <div class="md:col-span-4 bg-primary text-on-primary p-12 rounded-luxury luxury-shadow reveal-item flex flex-col justify-between">
+                <h3 class="font-headline-md text-headline-md mb-4 text-secondary">Our Mission</h3>
+                <p class="font-body-md text-body-md opacity-90">To empower select partners by distilling complex visions into iconic digital and physical realities that endure generations.</p>
+            </div>
+            <!-- Vision -->
+            <div class="md:col-span-4 bg-secondary-container text-on-secondary-container p-12 rounded-luxury luxury-shadow reveal-item flex flex-col justify-between">
+                <h3 class="font-headline-md text-headline-md mb-4">Our Vision</h3>
+                <p class="font-body-md text-body-md">To become the global benchmark for sophisticated design thinking, where every project is a masterpiece of precision and purpose.</p>
+            </div>
+            <!-- Values -->
+            <div class="md:col-span-8 bg-surface-container-high p-12 rounded-luxury luxury-shadow reveal-item grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div>
+                    <h4 class="font-label-sm text-label-sm uppercase tracking-widest text-primary border-b border-secondary/30 pb-2 mb-4">Integrity</h4>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Unyielding commitment to quality over quantity in every engagement.</p>
+                </div>
+                <div>
+                    <h4 class="font-label-sm text-label-sm uppercase tracking-widest text-primary border-b border-secondary/30 pb-2 mb-4">Precision</h4>
+                    <p class="font-body-md text-body-md text-on-surface-variant">The beauty is in the details. We measure twice and design once.</p>
+                </div>
+                <div>
+                    <h4 class="font-label-sm text-label-sm uppercase tracking-widest text-primary border-b border-secondary/30 pb-2 mb-4">Exclusivity</h4>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Crafting bespoke solutions that cannot be replicated elsewhere.</p>
+                </div>
+                <div>
+                    <h4 class="font-label-sm text-label-sm uppercase tracking-widest text-primary border-b border-secondary/30 pb-2 mb-4">Luminosity</h4>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Bringing light and clarity to the most complex business problems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Team Section -->
+    <section class="py-24 bg-surface-container-low px-margin-mobile md:px-margin-desktop">
+        <div class="max-w-container-max mx-auto">
+            <div class="text-center mb-20 reveal-item">
+                <h2 class="font-headline-lg text-headline-lg text-primary mb-4">The Custodians of Craft</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto">Meet the specialists weaving tradition with technology.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                <!-- Founder -->
+                <div class="team-card bg-surface-container-lowest rounded-luxury luxury-shadow overflow-hidden group reveal-item">
+                    <div class="h-64 overflow-hidden">
+                        <img class="w-full h-full object-cover"
+                            data-alt="A portrait of a visionary founder in a sharp dark green corporate suit, standing in a high-end minimalist office with gold accents and soft morning light. The style is premium editorial photography, high contrast, and sophisticated."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI7tcfJ9OydgrkpIWra_z90slTJe05XO8w5ea--z_RczDbkQeUVb1g8ag4nMorwI8QphtTQf-wM2LSiDSLm49pRovsI4JqRAx-zcIAEquOl8wRD5XNGkkQnUTIwKxwo2EBfIHqPWa0T6rhB9pPcKIDPqLrNdz2xEP2XOfgTyMStgcqtjNFkvypVflp_pvz12pwfJuVxo56yHJXjNJp4ac1zTxuxq3dhXMR5MSK_kSbZO4ohucMAyYIafPK9bbFOvJYDuPS9zBvGK4" />
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-body-md font-bold text-primary">Founder</h4>
+                        <p class="font-label-sm text-secondary">Chief Visionary</p>
+                    </div>
+                </div>
+                <!-- Creative Strategist -->
+                <div class="team-card bg-surface-container-lowest rounded-luxury luxury-shadow overflow-hidden group reveal-item" style="transition-delay: 100ms;">
+                    <div class="h-64 overflow-hidden">
+                        <img class="w-full h-full object-cover"
+                            data-alt="A creative strategist female professional with elegant minimalist jewelry, working with architectural sketches in a bright glass-walled studio. Professional high-end photography, warm lighting, deep green and gold palette."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhPyPBNFWG-ixQPnfFnzgB7Gjs8chT4JGZfdrkf3KQtRpUA_x0SPJTO2eszkIudjxMP10KO_464fcZiJwz9sf7E26q3dCluJ3m-4GBgMiSUjzrkCMe1A-pUuFr5qezuJ1LqF1kMXW_mXyIPXj-neypjf5cJLrTMb_797bsdG1Bv66e0hnBzwjE02KFyfdZwN2B8MzKUcNYzCjpGG8NKZpHB3Oms_8g0ccOgrDp1iqdOI9_p19IsJsyIpguNrKXzFrQkQweprdBcxc" />
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-body-md font-bold text-primary">Creative Strategist</h4>
+                        <p class="font-label-sm text-secondary">Aesthetic Lead</p>
+                    </div>
+                </div>
+                <!-- Tech Consultant -->
+                <div class="team-card bg-surface-container-lowest rounded-luxury luxury-shadow overflow-hidden group reveal-item" style="transition-delay: 200ms;">
+                    <div class="h-64 overflow-hidden">
+                        <img class="w-full h-full object-cover"
+                            data-alt="A tech consultant in a minimalist knit sweater looking at a high-end monitor displaying clean code and data visualizations. The setting is a luxury home office with dark wood and green plants. Cinematic lighting."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmEL1IGMMQllMtcmRh07Q6Q0syKztDP8fDhGPgjyUNoShl5uYMbxRPJDWZGFUYMGgzhBRY5INLtYgLLXb9lnDR7T2mIMGc1gyj3ugg7OqKcEbUPTsRAJrOobavfZkwCYJTLv3fKpz78xb2Q7pdgXha6AMnVOahxESElTYCYscnL2Ux6rZVsY8TVme2GMrcB9tPshVUC7i97zkGFUSTvJp2GgMiwyL14sNQuvM-ljWwhUC7gs66-BcZNvYMTZoXmbmP4kbsIvFVe5w" />
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-body-md font-bold text-primary">Tech Consultant</h4>
+                        <p class="font-label-sm text-secondary">Infrastructure</p>
+                    </div>
+                </div>
+                <!-- HR Consultant -->
+                <div class="team-card bg-surface-container-lowest rounded-luxury luxury-shadow overflow-hidden group reveal-item" style="transition-delay: 300ms;">
+                    <div class="h-64 overflow-hidden">
+                        <img class="w-full h-full object-cover"
+                            data-alt="An HR professional in professional attire, smiling warmly in a sophisticated lobby with organic textures and soft diffused light. The background features deep green marble and gold details. Luxury corporate portrait style."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeAwYz_qmzaKDUAZ9rQkGWn6GxcyjBbZMJdHOKfhL4gsY76mrW3SilXSHeW21YvwPqymgJcCp1vjuM9Hu0qqEHK-q_JDeJQUTWC3M_DN5qc-E4B0JoSAQM7mnc6fkkt94uQ0kk5PdvjmO5ozY331rqbOYTn06VlKQnySJxnuDcBkvZInKkNwYXxX3ekM-foYdMQ4D_vRJlZdCehqPC6vGD28I_M1xz3n8DAdumQH8V0yFTCRSAyLCHrw8U5cxs3_HHK5DDsHIps5I" />
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-body-md font-bold text-primary">HR Consultant</h4>
+                        <p class="font-label-sm text-secondary">Culture Architect</p>
+                    </div>
+                </div>
+                <!-- Business Growth -->
+                <div class="team-card bg-surface-container-lowest rounded-luxury luxury-shadow overflow-hidden group reveal-item" style="transition-delay: 400ms;">
+                    <div class="h-64 overflow-hidden">
+                        <img class="w-full h-full object-cover"
+                            data-alt="A business growth consultant in a bespoke suit looking over a city skyline at dusk from a glass-walled boardroom. The mood is authoritative, successful, and calm. Lighting is soft orange sunset tones mixed with corporate green."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXepF47o1ei1NZ8G9eCEGn5tqyQJflA3xL7rawEy3S-6v_PZoQf_dL4j38mzMcwq9UgdoPU3FCmyjOE2Q7zwUeFxMit71jDc9_1PshcVrbcnrDebEznui86FV_2X1pZ2_dqz5IBoNBzzAsgGqDqpvCD6DDK-nlhXf_BtErycFPOeONOvr3tnxmeASeuF1S5FB72-CfN4bKJvioVymRDYY9y9DoudeDsjeisn8vn_S8NrZhec-5d_YZ_JQdmQQ3FQ0nuLmFlPlNG40" />
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-body-md font-bold text-primary">Business Growth</h4>
+                        <p class="font-label-sm text-secondary">Scale Specialist</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Do Section -->
+    <section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8 reveal-item">
+            <div class="max-w-xl">
+                <span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary mb-4 block">Our Capabilities</span>
+                <h2 class="font-headline-lg text-headline-lg text-primary">Distilling Complexity into Excellence</h2>
+            </div>
+            <p class="font-body-md text-on-surface-variant max-w-sm mb-2">Each service is executed with a surgical level of detail and a luxury aesthetic.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-secondary/20">
+            <!-- Service 1 -->
+            <div class="service-card group p-12 border-b border-secondary/20 md:border-r transition-all duration-500 hover:bg-primary/5 reveal-item">
+                <span class="material-symbols-outlined text-secondary text-4xl mb-8 service-icon transition-transform inline-block" style="font-variation-settings: 'FILL' 0;">brand_awareness</span>
+                <h3 class="font-headline-md text-[24px] text-primary mb-4">Brand Identity</h3>
+                <p class="font-body-md text-on-surface-variant opacity-80 mb-6">Developing visual languages that communicate heritage and future-readiness simultaneously.</p>
+                <div class="h-0.5 w-0 bg-secondary group-hover:w-full transition-all duration-700"></div>
+            </div>
+            <!-- Service 2 -->
+            <div class="service-card group p-12 border-b border-secondary/20 lg:border-r transition-all duration-500 hover:bg-primary/5 reveal-item">
+                <span class="material-symbols-outlined text-secondary text-4xl mb-8 service-icon transition-transform inline-block" style="font-variation-settings: 'FILL' 0;">strategy</span>
+                <h3 class="font-headline-md text-[24px] text-primary mb-4">Business Strategy</h3>
+                <p class="font-body-md text-on-surface-variant opacity-80 mb-6">High-level consulting to align your organizational goals with exclusive market positioning.</p>
+                <div class="h-0.5 w-0 bg-secondary group-hover:w-full transition-all duration-700"></div>
+            </div>
+            <!-- Service 3 -->
+            <div class="service-card group p-12 border-b border-secondary/20 md:border-r transition-all duration-500 hover:bg-primary/5 reveal-item">
+                <span class="material-symbols-outlined text-secondary text-4xl mb-8 service-icon transition-transform inline-block" style="font-variation-settings: 'FILL' 0;">terminal</span>
+                <h3 class="font-headline-md text-[24px] text-primary mb-4">Tech Infrastructure</h3>
+                <p class="font-body-md text-on-surface-variant opacity-80 mb-6">Building robust, scalable technology stacks that support your premium brand experience.</p>
+                <div class="h-0.5 w-0 bg-secondary group-hover:w-full transition-all duration-700"></div>
+            </div>
+            <!-- Service 4 -->
+            <div class="service-card group p-12 border-b border-secondary/20 transition-all duration-500 hover:bg-primary/5 reveal-item">
+                <span class="material-symbols-outlined text-secondary text-4xl mb-8 service-icon transition-transform inline-block" style="font-variation-settings: 'FILL' 0;">groups_3</span>
+                <h3 class="font-headline-md text-[24px] text-primary mb-4">HR &amp; Culture</h3>
+                <p class="font-body-md text-on-surface-variant opacity-80 mb-6">Cultivating elite teams and organizational cultures that reflect your brand's core values.</p>
+                <div class="h-0.5 w-0 bg-secondary group-hover:w-full transition-all duration-700"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Start a Project Section -->
+    <section class="py-32 px-margin-mobile md:px-margin-desktop bg-primary text-on-primary text-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none"></div>
+        <div class="max-w-2xl mx-auto relative z-10 reveal-item">
+            <h2 class="font-headline-lg text-headline-lg mb-8">Ready to define your heritage?</h2>
+            <p class="font-body-lg text-body-lg mb-12 opacity-80">We selectively partner with brands ready for intellectual transformation. Let's discuss your vision.</p>
+            <button class="bg-secondary text-primary px-12 py-5 rounded-luxury font-headline-md text-[20px] font-bold hover:bg-secondary-fixed transition-all duration-300 shadow-xl scale-95 active:scale-90">
+                Start a Project
+            </button>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp -->
+    <a class="fixed bottom-8 right-8 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center luxury-shadow hover:scale-110 transition-transform duration-300 z-[999]"
+        href="https://wa.me/yournumber" target="_blank">
+        <svg fill="currentColor" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.438 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.501-.669-.51l-.57-.011c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path>
+        </svg>
+    </a>
+
+    <script>
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.utils.toArray('.reveal-item').forEach((item, i) => {
+            gsap.to(item, {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: item,
+                    start: "top 90%",
+                    toggleActions: "play none none none"
+                }
+            });
+        });
+    </script>
+    
+    <div id="footer"></div>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

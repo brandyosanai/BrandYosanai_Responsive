@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Services | Yosanai - Luminous Heritage Design</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Be+Vietnam+Pro:wght@400;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#bfc9c3",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#97d3bd",
+                        "on-tertiary-fixed-variant": "#274d44",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#c2ebde",
+                        "surface-container": "#f0eded",
+                        "on-surface-variant": "#404945",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-secondary-container": "#745c00",
+                        "surface-dim": "#dcd9d9",
+                        "on-background": "#1b1b1c",
+                        "tertiary-fixed-dim": "#a6cfc3",
+                        "secondary-container": "#fed65b",
+                        "surface-variant": "#e5e2e1",
+                        "on-primary-fixed-variant": "#115040",
+                        "surface-container-low": "#f6f3f2",
+                        "on-surface": "#1b1b1c",
+                        "surface": "#fcf9f8",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffe088",
+                        "on-secondary-fixed-variant": "#574500",
+                        "primary-fixed": "#b2efd8",
+                        "surface-container-high": "#eae7e7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#00201a",
+                        "outline": "#707974",
+                        "tertiary-container": "#1e443b",
+                        "on-error": "#ffffff",
+                        "secondary": "#735c00",
+                        "on-primary-container": "#7ab5a0",
+                        "on-primary-fixed": "#002118",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#89b1a5",
+                        "error": "#ba1a1a",
+                        "background": "#fcf9f8",
+                        "surface-container-highest": "#e5e2e1",
+                        "primary-fixed-dim": "#97d3bd",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#002f23",
+                        "surface-tint": "#2e6857",
+                        "surface-bright": "#fcf9f8",
+                        "inverse-on-surface": "#f3f0ef",
+                        "tertiary": "#032e26",
+                        "on-secondary-fixed": "#241a00",
+                        "inverse-surface": "#303030",
+                        "primary-container": "#014737",
+                        "brand-gold": "#D4AF37",
+                        "brand-light-gold": "#E8D29B"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "20px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-xl": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "headline-xl": ["60px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background-color: rgba(252, 249, 248, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .service-card {
+            box-shadow: 0px 10px 30px rgba(1, 44, 36, 0.05);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0px 20px 50px rgba(1, 44, 36, 0.1);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #D4AF37 0%, #E8D29B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    
+    <!-- BRAND FAVICON LAYOUT -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+    
+    <title>Yosanai | The Thinking Behind Your Business</title>
+    <!-- ... rest of your links and fonts ... -->
+</head>
+
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+    <div id="navbar"></div>
+    <!-- Global Navigation -->
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <div class="max-w-3xl">
+            <span
+                class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-4 block opacity-0 hero-fade">Excellence
+                Defined</span>
+            <h1 class="font-headline-xl text-[36px] md:text-headline-xl text-primary mb-8 opacity-0 hero-fade">Comprehensive <span
+                    class="gold-gradient-text italic">Growth</span> Architecture</h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl opacity-0 hero-fade">
+                From brand identity to operational precision, we provide the strategic foundations and technical prowess
+                to elevate your vision into a market-leading heritage.
+            </p>
+        </div>
+        <div class="absolute top-0 right-0 -z-10 w-1/2 h-full opacity-10">
+
+        </div>
+    </header>
+    <!-- Services Grid Section -->
+    <section class="py-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+            <!-- Service Card 1 -->
+            <div
+                class="service-card bg-surface-container-lowest p-10 rounded-2xl border border-outline-variant/30 opacity-0 card-stagger">
+                <div class="w-16 h-16 bg-tertiary-fixed rounded-2xl flex items-center justify-center mb-8">
+                    <span class="material-symbols-outlined text-primary text-3xl"
+                        data-icon="auto_awesome">auto_awesome</span>
+                </div>
+                <h3 class="font-headline-md text-[24px] text-primary mb-4">Branding &amp; Strategy</h3>
+                <p class="font-body-md text-on-surface-variant mb-8 line-clamp-3">
+                    Crafting timeless identities and strategic roadmaps that resonate with premium audiences and build
+                    long-term brand equity.
+                </p>
+                <a class="inline-flex items-center gap-2 font-label-sm text-label-sm text-secondary group" href="#">
+                    Learn More
+                    <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1"
+                        data-icon="arrow_forward">arrow_forward</span>
+                </a>
+            </div>
+            <!-- Service Card 2 -->
+            <div
+                class="service-card bg-surface-container-lowest p-10 rounded-2xl border border-outline-variant/30 opacity-0 card-stagger">
+                <div class="w-16 h-16 bg-secondary-fixed rounded-2xl flex items-center justify-center mb-8">
+                    <span class="material-symbols-outlined text-primary text-3xl" data-icon="terminal">terminal</span>
+                </div>
+                <h3 class="font-headline-md text-[24px] text-primary mb-4">Technology Solutions</h3>
+                <p class="font-body-md text-on-surface-variant mb-8 line-clamp-3">
+                    Custom software ecosystems and integrations designed to solve complex business challenges with
+                    elegant, scalable code.
+                </p>
+                <a class="inline-flex items-center gap-2 font-label-sm text-label-sm text-secondary group" href="#">
+                    Learn More
+                    <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1"
+                        data-icon="arrow_forward">arrow_forward</span>
+                </a>
+            </div>
+            <!-- Service Card 3 -->
+            <div
+                class="service-card bg-surface-container-lowest p-10 rounded-2xl border border-outline-variant/30 opacity-0 card-stagger">
+                <div class="w-16 h-16 bg-primary-fixed rounded-2xl flex items-center justify-center mb-8">
+                    <span class="material-symbols-outlined text-primary text-3xl" data-icon="groups">groups</span>
+                </div>
+                <h3 class="font-headline-md text-[24px] text-primary mb-4">HR &amp; Talent Support</h3>
+                <p class="font-body-md text-on-surface-variant mb-8 line-clamp-3">
+                    Building the human core of your enterprise through strategic recruitment and high-performance
+                    culture development.
+                </p>
+                <a class="inline-flex items-center gap-2 font-label-sm text-label-sm text-secondary group" href="#">
+                    Learn More
+                    <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1"
+                        data-icon="arrow_forward">arrow_forward</span>
+                </a>
+            </div>
+            <!-- Service Card 4 -->
+            <div
+                class="service-card bg-surface-container-lowest p-10 rounded-2xl border border-outline-variant/30 opacity-0 card-stagger">
+                <div class="w-16 h-16 bg-tertiary-fixed-dim rounded-2xl flex items-center justify-center mb-8">
+                    <span class="material-symbols-outlined text-primary text-3xl"
+                        data-icon="trending_up">trending_up</span>
+                </div>
+                <h3 class="font-headline-md text-[24px] text-primary mb-4">Business Growth Support</h3>
+                <p class="font-body-md text-on-surface-variant mb-8 line-clamp-3">
+                    Analytical market entry strategies and optimization protocols to accelerate revenue and expand your
+                    operational footprint.
+                </p>
+                <a class="inline-flex items-center gap-2 font-label-sm text-label-sm text-secondary group" href="#">
+                    Learn More
+                    <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1"
+                        data-icon="arrow_forward">arrow_forward</span>
+                </a>
+            </div>
+            <!-- Service Card 5 -->
+            <div
+                class="service-card bg-surface-container-lowest p-10 rounded-2xl border border-outline-variant/30 opacity-0 card-stagger">
+                <div class="w-16 h-16 bg-secondary-fixed-dim rounded-2xl flex items-center justify-center mb-8">
+                    <span class="material-symbols-outlined text-primary text-3xl" data-icon="language">language</span>
+                </div>
+                <h3 class="font-headline-md text-[24px] text-primary mb-4">Website &amp; Digital Presence</h3>
+                <p class="font-body-md text-on-surface-variant mb-8 line-clamp-3">
+                    Bespoke web experiences that combine immersive aesthetic design with high-performance technical
+                    architecture.
+                </p>
+                <a class="inline-flex items-center gap-2 font-label-sm text-label-sm text-secondary group" href="#">
+                    Learn More
+                    <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1"
+                        data-icon="arrow_forward">arrow_forward</span>
+                </a>
+            </div>
+            <!-- Service Card 6 -->
+            <div
+                class="service-card bg-surface-container-lowest p-10 rounded-2xl border border-outline-variant/30 opacity-0 card-stagger">
+                <div class="w-16 h-16 bg-primary-fixed-dim rounded-2xl flex items-center justify-center mb-8">
+                    <span class="material-symbols-outlined text-primary text-3xl" data-icon="ads_click">ads_click</span>
+                </div>
+                <h3 class="font-headline-md text-[24px] text-primary mb-4">Digital Marketing Support</h3>
+                <p class="font-body-md text-on-surface-variant mb-8 line-clamp-3">
+                    Precision-targeted campaigns and data-driven marketing funnels designed to convert high-value
+                    prospects into loyal advocates.
+                </p>
+                <a class="inline-flex items-center gap-2 font-label-sm text-label-sm text-secondary group" href="#">
+                    Learn More
+                    <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1"
+                        data-icon="arrow_forward">arrow_forward</span>
+                </a>
+            </div>
+            <!-- Service Card 7 -->
+            <div
+                class="service-card bg-surface-container-lowest p-10 rounded-2xl border border-outline-variant/30 opacity-0 card-stagger">
+                <div class="w-16 h-16 bg-tertiary-fixed rounded-2xl flex items-center justify-center mb-8">
+                    <span class="material-symbols-outlined text-primary text-3xl"
+                        data-icon="history_edu">history_edu</span>
+                </div>
+                <h3 class="font-headline-md text-[24px] text-primary mb-4">Content &amp; Copywriting</h3>
+                <p class="font-body-md text-on-surface-variant mb-8 line-clamp-3">
+                    The art of persuasion through narrative. We craft authoritative content that establishes your voice
+                    as a leader in your industry.
+                </p>
+                <a class="inline-flex items-center gap-2 font-label-sm text-label-sm text-secondary group" href="#">
+                    Learn More
+                    <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1"
+                        data-icon="arrow_forward">arrow_forward</span>
+                </a>
+            </div>
+            <!-- Service Card 8 -->
+            <div
+                class="service-card bg-surface-container-lowest p-10 rounded-2xl border border-outline-variant/30 opacity-0 card-stagger">
+                <div class="w-16 h-16 bg-secondary-fixed rounded-2xl flex items-center justify-center mb-8">
+                    <span class="material-symbols-outlined text-primary text-3xl" data-icon="palette">palette</span>
+                </div>
+                <h3 class="font-headline-md text-[24px] text-primary mb-4">Design &amp; Creative Solutions</h3>
+                <p class="font-body-md text-on-surface-variant mb-8 line-clamp-3">
+                    Multi-disciplinary visual design spanning print, digital, and environment to ensure a cohesive
+                    luxury brand experience.
+                </p>
+                <a class="inline-flex items-center gap-2 font-label-sm text-label-sm text-secondary group" href="#">
+                    Learn More
+                    <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1"
+                        data-icon="arrow_forward">arrow_forward</span>
+                </a>
+            </div>
+            <!-- Service Card 9 -->
+            <div
+                class="service-card bg-surface-container-lowest p-10 rounded-2xl border border-outline-variant/30 opacity-0 card-stagger">
+                <div class="w-16 h-16 bg-primary-fixed rounded-2xl flex items-center justify-center mb-8">
+                    <span class="material-symbols-outlined text-primary text-3xl"
+                        data-icon="settings_suggest">settings_suggest</span>
+                </div>
+                <h3 class="font-headline-md text-[24px] text-primary mb-4">Operations &amp; Process Support</h3>
+                <p class="font-body-md text-on-surface-variant mb-8 line-clamp-3">
+                    Refining the inner workings of your organization to eliminate friction and maximize output through
+                    intelligent automation.
+                </p>
+                <a class="inline-flex items-center gap-2 font-label-sm text-label-sm text-secondary group" href="#">
+                    Learn More
+                    <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1"
+                        data-icon="arrow_forward">arrow_forward</span>
+                </a>
+            </div>
+            <!-- Service Card 10 -->
+            <div
+                class="service-card bg-surface-container-lowest p-10 rounded-2xl border border-outline-variant/30 opacity-0 card-stagger md:col-span-2 lg:col-span-1">
+                <div class="w-16 h-16 bg-surface-container-high rounded-2xl flex items-center justify-center mb-8">
+                    <span class="material-symbols-outlined text-primary text-3xl" data-icon="verified">verified</span>
+                </div>
+                <h3 class="font-headline-md text-[24px] text-primary mb-4">Ongoing Support &amp; Maintenance</h3>
+                <p class="font-body-md text-on-surface-variant mb-8 line-clamp-3">
+                    Long-term partnership protocols to ensure your digital and brand assets remain optimized, secure,
+                    and evolving.
+                </p>
+                <a class="inline-flex items-center gap-2 font-label-sm text-label-sm text-secondary group" href="#">
+                    Learn More
+                    <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1"
+                        data-icon="arrow_forward">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Start a Project CTA -->
+    <section class="py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+        <div class="relative bg-primary p-16 md:p-24 rounded-2xl overflow-hidden text-center">
+            <!-- Background Decoration -->
+            <div class="absolute inset-0 opacity-10 pointer-events-none">
+
+            </div>
+            <div class="relative z-10 max-w-2xl mx-auto">
+                <h2 class="font-headline-lg text-headline-lg text-on-primary mb-8">Ready to manifest your heritage?</h2>
+                <p class="font-body-lg text-body-lg text-on-primary/80 mb-12">
+                    Let’s discuss how Yosanai’s multi-disciplinary approach can architect the future of your brand.
+                </p>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                    <button
+                        class="bg-brand-gold text-primary font-label-sm text-label-sm px-10 py-5 rounded-2xl hover:bg-brand-light-gold transition-colors duration-300 w-full md:w-auto">
+                        Schedule a Strategy Call
+                    </button>
+                    <button
+                        class="border-1.5 border-brand-gold border-[1.5px] text-brand-gold font-label-sm text-label-sm px-10 py-5 rounded-2xl hover:bg-brand-gold/10 transition-colors duration-300 w-full md:w-auto">
+                        View Portfolio
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+   
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // GSAP Animations
+            const tl = gsap.timeline();
+
+            // Hero Entrance
+            tl.to('.hero-fade', {
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                stagger: 0.2,
+                ease: "power4.out"
+            });
+
+            // Card Stagger Entrance
+            gsap.to('.card-stagger', {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                stagger: 0.1,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: '.grid',
+                    start: 'top 80%',
+                }
+            });
+
+            // Micro-interaction: Smooth Reveal on Scroll
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100');
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.card-stagger').forEach(el => observer.observe(el));
+        });
+    </script>
+    <!-- Scroll Trigger Plugin Placeholder if needed, but using basic IntersectionObserver for simplicity since standard GSAP is loaded -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+    </script>
+    <div id="footer"></div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
